@@ -1,10 +1,15 @@
 [project]
-name = "as-ranking-ddos-marimo"
+name = "source-as-ranking-ddos"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "jupyterlab>=4.5.2",
-    "marimo>=0.19.4",
+    "anthropic>=0.79.0",
+    "cloudflare==5.0.0b1",
+    "marimo>=0.19.11",
+    "numpy>=2.4.2",
+    "openai>=2.20.0",
+    "pydantic-ai-slim>=1.58.0",
+    "tensorflow>=2.20.0",
 ]
