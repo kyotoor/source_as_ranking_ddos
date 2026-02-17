@@ -7,8 +7,8 @@ parser = argparse.ArgumentParser()
 
 parser.add_argument('--api_token', required=True)
 accessible_args = parser.parse_args()
-api_token = accessible_args.api_token
-print("API Token:", api_token)
+api_token_auth = accessible_args.api_token
+print("API Token:", api_token_auth)
 
 folder_path = './cloudflare_data/'
 os.makedirs(folder_path, exist_ok = True)
@@ -20,7 +20,7 @@ class CF_Data_Collect_Model:
         self.agg_interval = agg_interval #15m, 1h, 1d, 1w
         self.date_start = date_start
         self.date_end = date_end
-        self.client = Cloudflare(api_token = api_token)
+        self.client = Cloudflare(api_token = api_token_auth)
 
     # Traffic Amount of Layer 3 Attack
     # https://developers.cloudflare.com/api/python/resources/radar/subresources/attacks/subresources/layer3/methods/timeseries/
@@ -153,7 +153,27 @@ year_list = ["22", "23", "24", "25", "26"]
 month_list = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"]
 agg_interval = "15m"
 
-asn_list = ["2516", "17676", "9318", "3786", "4788", "4800", "55836", "55410", "45820", "18403"]
+asn_list = [
+    "714",     # Apple Inc.
+    "13194",   # Bite Lietuva
+    "57976",   # Blizzard Entertainment
+    "13335",   # Cloudflare
+    "41683",   # EARTH TELEKOMUNIKASYON
+    "48579",   # ELASTX
+    "15830",   # Equinix (as15830)
+    "24115",   # Equinix Internet Exchange - MLPE Route Servers
+    "54825",   # Equinix Metal
+    "31500",   # GNM
+    "15169",   # Google LLC
+    "6939",    # Hurricane Electric
+    "49544",   # i3D.net
+    "8075",    # Microsoft
+    "31898",   # Oracle Cloud Infrastructure
+    "212513",  # OSNET TELEKOM
+    "20473",   # The Constant Company
+    "208414",  # WEDOS Global
+    "10310"    # Yahoo!
+]
 
 for i in range(0, len(asn_list), 1):
     asn = asn_list[i]
