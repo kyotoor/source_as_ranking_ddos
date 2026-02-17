@@ -149,7 +149,7 @@ class CF_LIST_GET_MODEL:
 
         return response_list
 
-year_list = ["22", "23", "24", "25"]
+year_list = ["23", "24", "25"]
 month_list = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"]
 agg_interval = "15m"
 
