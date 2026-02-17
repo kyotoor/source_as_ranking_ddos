@@ -144,12 +144,12 @@ class CF_LIST_GET_MODEL:
                     print("Skipped picking 20" + str(self.year_list[i]) + " " + str(self.month_list[j]))
 
                 # Exit
-                if self.year_list[i] == "26" and self.month_list[j] == "12":
+                if self.year_list[i] == "25" and self.month_list[j] == "12":
                     break
 
         return response_list
 
-year_list = ["22", "23", "24", "25", "26"]
+year_list = ["22", "23", "24", "25"]
 month_list = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"]
 agg_interval = "15m"
 
