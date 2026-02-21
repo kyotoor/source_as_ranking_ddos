@@ -1,6 +1,7 @@
 __marimo__/*
 processed_data/*
 backup/*
+scaler/*
 .DS_Store
 .ipynb_checkpoints/*
 .venv
