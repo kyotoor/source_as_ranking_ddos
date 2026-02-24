@@ -59,6 +59,12 @@ def _(np):
 def _(os):
     folder_path = './lstm/'
     os.makedirs(folder_path, exist_ok = True)
+
+    folder_path_data = './lstm/simple_lstm_data/'
+    os.makedirs(folder_path_data, exist_ok = True)
+
+    folder_path_model = './lstm/simple_lstm_models/'
+    os.makedirs(folder_path_model, exist_ok = True)
     return
 
 
