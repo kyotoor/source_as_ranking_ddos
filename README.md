@@ -18,9 +18,12 @@ uv run preprocess.py
 ```
 Model building
 ```bash 
+uv run xgbranker_features_gene.py
+uv run 
 ```
 Test
 ```bash 
+uv run lstem.py
 ```
 Evaluation
 ```bash 
