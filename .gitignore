@@ -1,4 +1,5 @@
 __marimo__/*
+models/*
 cloudflare_data/*
 xgbranker/*
 lstm/*
