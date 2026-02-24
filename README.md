@@ -14,6 +14,7 @@ uv run data_collection.py --api_token "API_TOKEN"
 ```
 Preprocess
 ```bash 
+uv run preprocess.py
 ```
 Model building
 ```bash 

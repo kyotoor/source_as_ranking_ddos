@@ -19,9 +19,9 @@ def _():
 
 @app.cell
 def _(pickle):
-    with open('cloudflare_data/714/values_list_layer3_ddos.pkl', 'rb') as _file:
+    with open('cloudflare_data/2516/values_list_layer7_ddos.pkl', 'rb') as _file:
         sample = pickle.load(_file)
-    
+
     length = len(sample)
     print('The size of timeseries data :', length)
     return (length,)
@@ -29,68 +29,38 @@ def _(pickle):
 
 @app.cell
 def _(length, np, pickle):
-    # data load
-    asn_list = [
-        "714",     # Apple Inc.
-        "13194",   # Bite Lietuva
-        "57976",   # Blizzard Entertainment
-        "13335",   # Cloudflare
-        "41683",   # EARTH TELEKOMUNIKASYON
-        "48579",   # ELASTX
-        "15830",   # Equinix (as15830)
-        "24115",   # Equinix Internet Exchange - MLPE Route Servers
-        "54825",   # Equinix Metal
-        "31500",   # GNM
-        "15169",   # Google LLC
-        "6939",    # Hurricane Electric
-        "49544",   # i3D.net
-        "8075",    # Microsoft
-        "31898",   # Oracle Cloud Infrastructure
-        "212513",  # OSNET TELEKOM
-        "20473",   # The Constant Company
-        "208414",  # WEDOS Global
-        "10310"    # Yahoo!
-    ]
+    asn_list = ["2516", "17676", "9318", "3786", "4788", "4800", "55836", "55410", "45820", "18403"]
 
     data = np.zeros((len(asn_list), length))
 
     for i in range(0, len(asn_list), 1):
         dic_name = 'cloudflare_data/' + str(asn_list[i]) + '/'
-        with open(dic_name + '/values_list_layer3_ddos.pkl', 'rb') as file:
+        with open(dic_name + '/values_list_layer7_ddos.pkl', 'rb') as file:
             values_list_ddos = pickle.load(file)
         data[i, :] = values_list_ddos
-    
-    with open(dic_name + '/timestamps_list_layer3_ddos.pkl', 'rb') as file:
+
+    with open(dic_name + '/timestamps_list_layer7_ddos.pkl', 'rb') as file:
         timestamps_list_ddos = pickle.load(file)
     return asn_list, data
 
 
 @app.cell
-def _(pickle):
-    with open("cloudflare_data/714/values_list_layer3_ddos.pkl", "rb") as f:
-        a = pickle.load(f)
-
-    with open("cloudflare_data/8075/values_list_layer3_ddos.pkl", "rb") as f:
-        b = pickle.load(f)
-
-    print(a == b)
-    return
-
-
-@app.cell
-def _(data, length, np, plt):
+def _(asn_list, data, length, np, plt):
     # data plot by class
-    _interval = int(length / 100)
-    _y_class = 0
-    _fig, _axes = plt.subplots(19, 1, figsize=(24, 6))
-    for _i in range(0, 19, 1):
-        _x = np.arange(_interval)
-        _ax = _axes[_i]
-        _ax.plot(_x, data[_i, 10000:10000 + _interval], label='data')
-        _ax.grid(True)
-        _ax.set_xticks([])
-        _ax.set_yticks([])
+    interval_0 = int(length / 100)
+    y_class_0 = 0
 
+    fig_0, axes_0 = plt.subplots(len(asn_list), 1, figsize=(24, 18))
+
+    for i_0 in range(0, len(asn_list), 1):
+        x_0 = np.arange(interval_0)
+        ax_0 = axes_0[i_0]
+        ax_0.plot(x_0, data[i_0, 10000:10000 + interval_0], label = 'data')
+        ax_0.grid(True)
+        ax_0.set_xticks([])
+        ax_0.set_yticks([])
+
+    plt.savefig("fig/class_plot.png", dpi = 300)
     plt.show()
     return
 
@@ -98,17 +68,18 @@ def _(data, length, np, plt):
 @app.cell
 def _(data, length, np, plt):
     # data plot by class
-    _interval = int(length / 100)
-    _y_class = 0
-    _fig, _axes = plt.subplots(1, 1, figsize=(24, 3))
-    for _i in range(0, 1, 1):
-        _x = np.arange(_interval)
-        _ax = _axes if isinstance(_axes, np.ndarray) else _axes
-        _ax.plot(_x, data[9, 100:100 + _interval], label='data')
-        _ax.grid(True)
-        _ax.set_xticks([])
-        _ax.set_yticks([])
+    interval_1 = int(length / 100)
+    y_class_1 = 0
+    fig_1, axes_1 = plt.subplots(1, 1, figsize=(24, 3))
+    for i_1 in range(0, 1, 1):
+        x_1 = np.arange(interval_1)
+        ax_1 = axes_1 if isinstance(axes_1, np.ndarray) else axes_1
+        ax_1.plot(x_1, data[9, 100:100 + interval_1], label='data')
+        ax_1.grid(True)
+        ax_1.set_xticks([])
+        ax_1.set_yticks([])
 
+    plt.savefig("fig/single_class_plot.png", dpi = 300)
     plt.show()
     return
 
@@ -116,18 +87,17 @@ def _(data, length, np, plt):
 @app.cell
 def _(asn_list, data, length, np, plt):
     # data plot
-    output_max_bytes = 10_000_000
+    interval_2 = int(length / 100)
+    y_class_2 = 0
+    fig_2, axes_2 = plt.subplots(50, 2, figsize=(24, 96))
+    axes_2 = axes_2.ravel()
+    for i_2, ax_2 in enumerate(axes_2):
+        x_2 = np.arange(interval_2)
+        for j_2 in range(0, len(asn_list), 1):
+            ax_2.plot(x_2, data[j_2, interval_2 * i_2:interval_2 * (i_2 + 1)], label='data')
+            ax_2.grid(True)
 
-    _interval = int(length / 100)
-    _y_class = 0
-    _fig, _axes = plt.subplots(50, 2, figsize=(24, 96))
-    _axes = _axes.ravel()
-    for _i, _ax in enumerate(_axes):
-        _x = np.arange(_interval)
-        for _j in range(0, len(asn_list), 1):
-            _ax.plot(_x, data[_j, _interval * _i:_interval * (_i + 1)], label='data')
-            _ax.grid(True)
-
+    plt.savefig("fig/compare_class_plot.png", dpi = 300)
     #plt.show()
     return
 
@@ -225,6 +195,8 @@ def _(asn_list, np, plt, x_scaled_train):
             _ax.plot(_x, x_scaled_train[_j, _interval * _i:_interval * (_i + 1)], label=str(_j))
             _ax.legend()
             _ax.grid(True)
+
+    plt.savefig("fig/scale.png", dpi = 300)
     return
 
 

@@ -1,4 +1,8 @@
 __marimo__/*
+cloudflare_data/*
+xgbranker/*
+lstm/*
+fig/*
 processed_data/*
 backup/*
 scaler/*

@@ -171,28 +171,6 @@ year_list = ["22", "23", "24", "25"]
 month_list = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"]
 agg_interval = "15m"
 
-# asn_list = [
-#     "714",     # Apple Inc.
-#     "13194",   # Bite Lietuva
-#     "57976",   # Blizzard Entertainment
-#     "13335",   # Cloudflare
-#     "41683",   # EARTH TELEKOMUNIKASYON
-#     "48579",   # ELASTX
-#     "15830",   # Equinix (as15830)
-#     "24115",   # Equinix Internet Exchange - MLPE Route Servers
-#     "54825",   # Equinix Metal
-#     "31500",   # GNM
-#     "15169",   # Google LLC
-#     "6939",    # Hurricane Electric
-#     "49544",   # i3D.net
-#     "8075",    # Microsoft
-#     "31898",   # Oracle Cloud Infrastructure
-#     "212513",  # OSNET TELEKOM
-#     "20473",   # The Constant Company
-#     "208414",  # WEDOS Global
-#     "10310"    # Yahoo!
-# ]
-
 asn_list = ["2516", "17676", "9318", "3786", "4788", "4800", "55836", "55410", "45820", "18403"]
 
 for i in range(0, len(asn_list), 1):
