@@ -15,13 +15,6 @@ def _():
 
 
 @app.cell
-def _():
-    # magic command not supported in marimo; please file an issue to add support
-    # %run param.ipynb
-    return
-
-
-@app.cell
 def _(np):
     # Data load
     x_train_raw = np.load("processed_data/x_train.npy")

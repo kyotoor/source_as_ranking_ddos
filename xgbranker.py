@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.19.4"
+__generated_with = "0.19.11"
 app = marimo.App()
 
 
@@ -12,14 +12,19 @@ def _():
     import xgboost as xgb
     import os
     from xgboost.callback import EarlyStopping
+
     return EarlyStopping, np, os, xgb
 
 
 @app.cell
 def _():
-    # magic command not supported in marimo; please file an issue to add support
-    # %run param.ipynb
-    return
+    val_rate = 0.2
+    window_size = 4 * 24 * 7
+    prediction_window_size_xgbranker = 4 * 24 * 7
+    stl_window = 4 * 12
+    tau = 1.0
+    random_seed = 42
+    return random_seed, tau, val_rate, window_size
 
 
 @app.cell
@@ -44,7 +49,7 @@ def _(np):
 
 @app.cell
 def _(os):
-    folder_path = './xgbranker/'
+    folder_path = './models/xgbranker/'
     os.makedirs(folder_path, exist_ok = True)
     return
 
@@ -87,7 +92,7 @@ def _(np, tau):
             changing_rate = 0.
         else:
             changing_rate = data[-1] / data[-2] - 1.0 
-        
+
         if changing_rate >= 2 * tau:
             v = np.array([0, 0, 0, 0, 1])
         elif changing_rate >= 1 * tau:
@@ -98,8 +103,9 @@ def _(np, tau):
             v = np.array([0, 1, 0, 0, 0])
         else:
             v = np.array([1, 0, 0, 0, 0])
-        
+
         return v
+
     return (changing_rate,)
 
 
@@ -252,9 +258,9 @@ def _(
     print(x_test_np_reshaped.shape)
     print(y_test_np.shape)
     print(group_test.shape)
-    np.save('./xgbranker/x_test_np_reshaped.npy', x_test_np_reshaped)
-    np.save('./xgbranker/y_test_np.npy', y_test_np)
-    np.save('./xgbranker/group_test.npy', group_test)
+    np.save('./models/xgbranker/x_test_np_reshaped.npy', x_test_np_reshaped)
+    np.save('./models/xgbranker/y_test_np.npy', y_test_np)
+    np.save('./models/xgbranker/group_test.npy', group_test)
     return (
         group_test,
         group_train,
@@ -289,7 +295,7 @@ def _(
     val_dmatrix.set_group(group_val)
     test_dmatrix.set_group(group_test)
 
-    test_dmatrix.save_binary("./xgbranker/test_dmatrix.buffer")
+    test_dmatrix.save_binary("./models/xgbranker/test_dmatrix.buffer")
     return test_dmatrix, train_dmatrix, val_dmatrix
 
 
@@ -323,7 +329,7 @@ def _(EarlyStopping, random_seed, train_dmatrix, val_dmatrix, xgb):
 
 @app.cell
 def _(ranker):
-    ranker.save_model("./xgbranker/xgbranker_model.json")
+    ranker.save_model("./models/xgbranker/xgbranker_model.json")
     return
 
 

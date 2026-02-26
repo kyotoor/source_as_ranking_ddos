@@ -19,13 +19,6 @@ def _():
 
 @app.cell
 def _():
-    # magic command not supported in marimo; please file an issue to add support
-    # %run param.ipynb
-    return
-
-
-@app.cell
-def _():
     val_rate = 0.2
     window_size = 4 * 24 * 7
     prediction_window_size_lstm = 4 * 24 * 7

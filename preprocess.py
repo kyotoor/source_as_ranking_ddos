@@ -41,25 +41,41 @@ def _(length, np, pickle):
 
     with open(dic_name + '/timestamps_list_layer7_ddos.pkl', 'rb') as file:
         timestamps_list_ddos = pickle.load(file)
-    return asn_list, data
+    return asn_list, data, timestamps_list_ddos
 
 
 @app.cell
-def _(asn_list, data, length, np, plt):
+def _(asn_list, data, length, plt, timestamps_list_ddos):
     # data plot by class
+    i_scale = 2.2
+
+    plt.rcParams.update({
+        'font.size': 10*i_scale,       
+        'axes.labelsize': 10*i_scale,
+        'xtick.labelsize': 10*i_scale,
+        'ytick.labelsize': 10*i_scale,
+        'legend.fontsize': 10*i_scale,
+        'axes.titlesize': 12*i_scale,
+    })
+
+
     interval_0 = int(length / 100)
     y_class_0 = 0
 
-    fig_0, axes_0 = plt.subplots(len(asn_list), 1, figsize=(24, 18))
+    fig_0, axes_0 = plt.subplots(len(asn_list), 1, figsize=(20, 20))
 
     for i_0 in range(0, len(asn_list), 1):
-        x_0 = np.arange(interval_0)
+        x_0 = timestamps_list_ddos[:interval_0]
         ax_0 = axes_0[i_0]
         ax_0.plot(x_0, data[i_0, 10000:10000 + interval_0], label = 'data')
         ax_0.grid(True)
-        ax_0.set_xticks([])
-        ax_0.set_yticks([])
-
+        #ax_0.set_xticks([])
+        #ax_0.set_yticks([])
+        #ax_0.xlabel('Time Index')
+        ax_0.set_yticklabels([])
+        ax_0.set_title(f"ASN: {asn_list[i_0]}")
+    
+    plt.subplots_adjust(hspace=1)
     plt.savefig("fig/class_plot.png", dpi = 300)
     plt.show()
     return
