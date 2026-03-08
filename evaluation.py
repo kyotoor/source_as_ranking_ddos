@@ -195,9 +195,10 @@ def _(
     y_test,
 ):
     #interval = 4 * 24 * 30
-    period = 24
+    period = 23
 
     interval = int((y_test.shape[1] - window_size) / period)
+    print("Interval :", interval)
     diff_rmae_list = []
     diff_wrmae_list = []
     for _i in range(0, prediction_xgbranker.shape[1], interval):
@@ -238,7 +239,7 @@ def _(diff_rmae_list, diff_wrmae_list, np, period, plt):
     plt.plot(periods, rmae_improvements, marker='o', linewidth=2, markersize=6, label='Ranking MAE', color='#2E86AB', markerfacecolor='white', markeredgewidth=2)
     plt.plot(periods, weighted_improvements, marker='s', linewidth=2, markersize=6, label='Weighted Ranking MAE', color='#A23B72', markerfacecolor='white', markeredgewidth=2)
     plt.axhline(y=0, color='black', linestyle='-', linewidth=1.5, label='Baseline (LSTM)')
-    plt.axhline(y=np.median(np.array(diff_rmae_list)), color='#2E86AB', linestyle='--', linewidth=1.5, alpha=0.6, label=f'Ranking MAE Mean Median: {np.median(np.array(diff_rmae_list)):.2f}%')
+    plt.axhline(y=np.median(np.array(diff_rmae_list)), color='#2E86AB', linestyle='--', linewidth=1.5, alpha=0.6, label=f'Ranking MAE Median: {np.median(np.array(diff_rmae_list)):.2f}%')
     plt.axhline(y=np.median(np.array(diff_wrmae_list)), color='#A23B72', linestyle='--', linewidth=1.5, alpha=0.6, label=f'Weighted Ranking MAE Median: {np.median(np.array(diff_wrmae_list)):.2f}%')
     plt.grid(True, alpha=0.3, linestyle='--')
     plt.axhspan(-40, 0, alpha=0.05, color='red')
@@ -246,8 +247,8 @@ def _(diff_rmae_list, diff_wrmae_list, np, period, plt):
     plt.xlabel('Time Period')
     plt.ylabel('Improvement over \n traffic prediciton based LSTM (%)')
     plt.legend(loc='lower left', framealpha=0.9)
-    plt.xlim(0.5, period+1.5)
-    plt.xticks(range(1, period+3, 2))
+    plt.xlim(0.5, period+1+0.5)
+    plt.xticks(range(1, period+1, 2))
     plt.ylim(-28, 25)
     plt.tight_layout()  # 1, 3, 5, ...
 

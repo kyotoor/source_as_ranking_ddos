@@ -11,3 +11,4 @@ scaler/*
 .DS_Store
 .ipynb_checkpoints/*
 .venv
+lstm_opt/*

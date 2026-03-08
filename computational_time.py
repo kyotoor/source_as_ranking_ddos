@@ -54,7 +54,7 @@ def _():
 
 @app.cell
 def _(x_test):
-    iteration = 1000
+    iteration = 100
     n_samples, n_time = x_test.shape
     return iteration, n_samples
 
@@ -85,6 +85,7 @@ def _(
         _time_end = time.time()
         _time_total = _time_total + (_time_end - _time_start)
     _ave_time = _time_total / iteration
+    print("Moving Average")
     print(_ave_time * 1000, 'ms')
     return
 
@@ -118,6 +119,7 @@ def _(
         _time_end = time.time()
         _time_total = _time_total + (_time_end - _time_start)
     _ave_time = _time_total / iteration
+    print("Linear Regression")
     print(_ave_time * 1000, 'ms')
     return
 
@@ -171,6 +173,7 @@ def _(
         _time_end = time.time()
         _time_total = _time_total + (_time_end - _time_start)
     _ave_time = _time_total / iteration
+    print("LSTM")
     print(_ave_time * 1000, 'ms')
     return
 
@@ -219,6 +222,7 @@ def _(iteration, n_samples, np, tau, time, window_size, x_test, xgb):
             _time_end = time.time()
             _time_total = _time_total + (_time_end - _time_start)
     _ave_time = _time_total / iteration
+    print("Simple XBGBRanker")
     print(_ave_time * 1000, 'ms')
     return
 
@@ -245,9 +249,11 @@ def _(STL, iteration, n_samples, np, pd, tau, time, x_test, xgb):
         else:
             _v = np.array([1, 0, 0, 0, 0])
         return _v
+
     _loaded_ranker = xgb.XGBRanker()
     _loaded_ranker.load_model('./models/xgbranker/xgbranker_model.json')
     _time_total = 0
+
     for _j in range(0, iteration, 1):
         for _i in range(n_samples):
             _time_start = time.time()
@@ -289,6 +295,7 @@ def _(STL, iteration, n_samples, np, pd, tau, time, x_test, xgb):
             _time_end = time.time()
             _time_total = _time_total + (_time_end - _time_start)
     _ave_time = _time_total / iteration
+    print("XBGBRanker")
     print(_ave_time * 1000, 'ms')
     return
 
